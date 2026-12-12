@@ -84,7 +84,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 <main class="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-6 pb-8 transition-all" :class="showNav ? 'pt-[4.5rem]' : 'pt-4'">
   <div class="flex items-center justify-between gap-2 mb-3">
     <div id="tabs" class="flex flex-wrap gap-2"></div>
-    <div class="flex items-center gap-2 flex-none">
+    <div class="flex items-center gap-2.5 flex-none">
+      <a href="index.html#hero" class="font-display font-bold text-lg tracking-tight mr-1"><span class="text-zinc-900 dark:text-white">nhật</span><span class="text-accent">quân</span></a>
       <button @click="showNav=!showNav" class="w-8 h-8 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors" :title="showNav?'Ẩn thanh menu':'Hiện thanh menu'" :aria-label="showNav?'Ẩn thanh menu':'Hiện thanh menu'">
         <svg x-show="!showNav" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg x-show="showNav" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
@@ -193,6 +194,14 @@ var SHEETS = [
         "Dạ đơn này mình không nhận nữa thì em xin phép hoàn về ạ. Nếu lần sau chị có ủng hộ lại nhà GU thì chị tham khảo và đặt hàng lại giúp em, hoặc chị có thể ghé trực tiếp cửa hàng để các bạn nhân viên có cơ hội tư vấn và phục vụ mình chu đáo hơn nha chị!"
       ]
     ]
+  },
+  {
+    name: "Sheet 4",
+    blocks: [
+      [
+        "{MADONHANG} -{SODIENTHOAI}\n\nDạ CN ơi đơn hàng online khách hàng mua có sản phẩm:\n{SANPHAMGI}\nkhách hàng báo muốn ghé CN đổi sang mẫu khác, CN hỗ trợ khách hàng đổi giúp em nhé.\nEm cảm ơn CN ạ"
+      ]
+    ]
   }
 ];
 
@@ -216,7 +225,7 @@ function render(){
     h += '<div class="space-y-1.5">';
     items.forEach(function(x, iIdx){
       h += '<div class="bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-lg p-2.5 flex flex-col gap-1.5">';
-      h += '<p class="text-[13px] leading-snug text-zinc-800 dark:text-zinc-200">'+show(x)+'</p>';
+      h += '<p class="text-[13px] leading-snug text-zinc-800 dark:text-zinc-200 whitespace-pre-line">'+show(x)+'</p>';
       h += '<div class="flex justify-end"><button type="button" class="cp text-[11px] font-medium border border-accent text-accent hover:bg-accent hover:text-white transition-colors rounded-md px-2.5 py-0.5 min-w-[60px]" data-b="'+bIdx+'" data-i="'+iIdx+'">Chép</button></div>';
       h += '</div>';
     });
