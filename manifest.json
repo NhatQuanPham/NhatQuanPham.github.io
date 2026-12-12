@@ -1,0 +1,21 @@
+{
+  "name": "Nhật Quân - Mẫu tin nhắn CSKH",
+  "short_name": "Nhật Quân",
+  "start_url": "./mau-tin-nhan.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FF6B2B",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
