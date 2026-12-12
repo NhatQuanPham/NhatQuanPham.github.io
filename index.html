@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FF6B2B">
+<meta name="theme-color" content="#590907">
 <title>Phạm Nhật Quân - Chăm sóc khách hàng</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +26,7 @@ tailwind.config = {
   theme: {
     extend: {
       fontFamily: { display: ['Be Vietnam Pro','sans-serif'], body: ['Be Vietnam Pro','sans-serif'] },
-      colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+      colors: { accent: '#590907', 'accent-light': '#7A1210', cream: '#E8D2B5', 'cream-light': '#F6ECE0', 'sage': '#A5A79B' }
     }
   }
 }
@@ -45,7 +45,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 /* scrollbar */
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#FF6B2B;border-radius:99px}
+::-webkit-scrollbar-thumb{background:#590907;border-radius:99px}
 
 /* reveal on scroll */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
@@ -78,8 +78,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 </style>
 </head>
 
-<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
-<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''">
+<body class="bg-cream-light dark:bg-zinc-950 text-[#2A100F] dark:text-zinc-100 antialiased">
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc?'bg-cream-light/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''">
   <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Menu chính">
     <a href="index.html#hero" class="font-display font-bold text-xl tracking-tight"><span class="text-zinc-900 dark:text-white">nhật</span><span class="text-accent">quân</span></a>
     <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
@@ -96,7 +96,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <button @click="mm=!mm" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" :aria-expanded="mm" aria-label="Mở menu"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </nav>
-  <div x-show="mm" x-cloak class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+  <div x-show="mm" x-cloak class="md:hidden bg-cream-light dark:bg-zinc-950 border-t border-sage/40 dark:border-zinc-900">
     <ul class="flex flex-col px-6 py-5 gap-4 text-sm font-medium" role="list">
       <li><a href="#services" @click="mm=false" class="block hover:text-accent">Việc mình làm</a></li>
       <li><a href="#about" @click="mm=false" class="block hover:text-accent">Giới thiệu</a></li>
@@ -114,7 +114,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
     <h1 class="reveal d1 font-display font-bold text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight mb-6">Xin chào, mình là<br><span class="text-accent">Nhật Quân</span></h1>
     <p class="reveal d2 text-lg md:text-xl text-zinc-500 dark:text-zinc-400 font-light leading-relaxed max-w-xl mb-10">Mình giúp khách hàng được giải đáp nhanh, rõ ràng và lịch sự, từ hỏi đơn, đổi hàng đến xử lý vận chuyển.</p>
     <div class="reveal d3 flex flex-wrap gap-4">
-      <a href="mau-tin-nhan.html" class="shimmer inline-flex items-center bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium px-7 py-3.5 rounded-full hover:opacity-90 transition-opacity">Xem mẫu tin nhắn</a>
+      <a href="mau-tin-nhan.html" class="shimmer inline-flex items-center bg-accent text-white font-medium px-7 py-3.5 rounded-full hover:bg-accent-light transition-colors">Xem mẫu tin nhắn</a>
       <a href="#contact" class="inline-flex items-center border border-zinc-300 dark:border-zinc-700 font-medium px-7 py-3.5 rounded-full hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">Liên hệ mình</a>
     </div>
   </div>
@@ -122,24 +122,24 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 <section id="services" class="py-24"><div class="max-w-6xl mx-auto px-6">
   <h2 class="reveal font-display font-bold text-3xl md:text-4xl mb-10">Việc mình làm</h2>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><div class="reveal card-h border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6"><div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold mb-4">1</div><h3 class="font-display font-semibold text-lg mb-2">Giải đáp qua chat</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Trả lời khách rõ ràng, đúng trọng tâm, giọng lịch sự và gần gũi.</p></div><div class="reveal card-h border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6"><div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold mb-4">2</div><h3 class="font-display font-semibold text-lg mb-2">Theo dõi vận chuyển</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Đối chiếu log của đơn vị vận chuyển để báo khách đúng mốc thời gian.</p></div><div class="reveal card-h border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6"><div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold mb-4">3</div><h3 class="font-display font-semibold text-lg mb-2">Đổi trả và hoàn đơn</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Hướng dẫn khách đổi hàng, xử lý đơn giao chưa thành công và phí vận chuyển.</p></div><div class="reveal card-h border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6"><div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold mb-4">4</div><h3 class="font-display font-semibold text-lg mb-2">Chuẩn hóa mẫu tin</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Soạn và cập nhật bộ mẫu tin nhắn để cả nhóm trả lời nhất quán.</p></div></div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><div class="reveal card-h bg-cream/55 dark:bg-zinc-900/40 border border-sage/50 dark:border-zinc-800 rounded-2xl p-6"><div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold mb-4">1</div><h3 class="font-display font-semibold text-lg mb-2">Giải đáp qua chat</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Trả lời khách rõ ràng, đúng trọng tâm, giọng lịch sự và gần gũi.</p></div><div class="reveal card-h bg-cream/55 dark:bg-zinc-900/40 border border-sage/50 dark:border-zinc-800 rounded-2xl p-6"><div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold mb-4">2</div><h3 class="font-display font-semibold text-lg mb-2">Theo dõi vận chuyển</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Đối chiếu log của đơn vị vận chuyển để báo khách đúng mốc thời gian.</p></div><div class="reveal card-h bg-cream/55 dark:bg-zinc-900/40 border border-sage/50 dark:border-zinc-800 rounded-2xl p-6"><div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold mb-4">3</div><h3 class="font-display font-semibold text-lg mb-2">Đổi trả và hoàn đơn</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Hướng dẫn khách đổi hàng, xử lý đơn giao chưa thành công và phí vận chuyển.</p></div><div class="reveal card-h bg-cream/55 dark:bg-zinc-900/40 border border-sage/50 dark:border-zinc-800 rounded-2xl p-6"><div class="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold mb-4">4</div><h3 class="font-display font-semibold text-lg mb-2">Chuẩn hóa mẫu tin</h3><p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Soạn và cập nhật bộ mẫu tin nhắn để cả nhóm trả lời nhất quán.</p></div></div>
 </div></section>
 
-<section id="about" class="py-24 bg-zinc-50 dark:bg-zinc-900/40"><div class="max-w-6xl mx-auto px-6 max-w-3xl">
+<section id="about" class="py-24 bg-cream/70 dark:bg-zinc-900/40"><div class="max-w-6xl mx-auto px-6 max-w-3xl">
   <h2 class="reveal font-display font-bold text-3xl md:text-4xl mb-6">Giới thiệu</h2>
   <!-- Sửa đoạn dưới thành phần giới thiệu của bạn: kinh nghiệm, học vấn, điểm mạnh -->
   <p class="reveal text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">Mình là Phạm Nhật Quân, làm việc ở vị trí Chăm sóc khách hàng. Mình tin một tin nhắn tốt là tin khách đọc một lần là hiểu và yên tâm. Vì vậy mình luôn kiểm tra thông tin kỹ trước khi trả lời và giữ giọng văn thân thiện, đúng chính sách.</p>
-  <div class="reveal flex flex-wrap gap-3"><span class="stag border border-zinc-200 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Giao tiếp với khách</span><span class="stag border border-zinc-200 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Tra cứu vận chuyển</span><span class="stag border border-zinc-200 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Xử lý đổi trả</span><span class="stag border border-zinc-200 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Viết mẫu tin nhắn</span><span class="stag border border-zinc-200 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Làm việc nhóm</span></div>
+  <div class="reveal flex flex-wrap gap-3"><span class="stag border border-sage bg-cream-light/70 dark:bg-zinc-900 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Giao tiếp với khách</span><span class="stag border border-sage bg-cream-light/70 dark:bg-zinc-900 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Tra cứu vận chuyển</span><span class="stag border border-sage bg-cream-light/70 dark:bg-zinc-900 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Xử lý đổi trả</span><span class="stag border border-sage bg-cream-light/70 dark:bg-zinc-900 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Viết mẫu tin nhắn</span><span class="stag border border-sage bg-cream-light/70 dark:bg-zinc-900 dark:border-zinc-800 rounded-full px-4 py-1.5 text-sm hover:border-accent">Làm việc nhóm</span></div>
 </div></section>
 
 <section id="contact" class="py-24"><div class="max-w-6xl mx-auto px-6">
-  <div class="reveal bg-zinc-900 dark:bg-zinc-800 text-white rounded-3xl p-10 md:p-16">
+  <div class="reveal bg-accent dark:bg-red-950 text-white rounded-3xl p-10 md:p-16">
     <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">Cùng trao đổi nhé</h2>
-    <p class="text-zinc-300 mb-8 max-w-lg">Bạn muốn hợp tác hoặc có việc cần trao đổi? Nhắn mình qua một trong các cách dưới đây.</p>
+    <p class="text-cream/90 mb-8 max-w-lg">Bạn muốn hợp tác hoặc có việc cần trao đổi? Nhắn mình qua một trong các cách dưới đây.</p>
     <div class="flex flex-wrap gap-4">
       <!-- Thay EMAIL_CUA_BAN và link Zalo/LinkedIn bằng thông tin thật -->
-      <a href="mailto:EMAIL_CUA_BAN" class="shimmer inline-flex bg-accent text-white font-medium px-7 py-3.5 rounded-full hover:bg-accent-light transition-colors">EMAIL_CUA_BAN</a>
-      <a href="https://zalo.me/SO_ZALO" class="inline-flex border border-zinc-600 font-medium px-7 py-3.5 rounded-full hover:bg-zinc-800 transition-colors">Zalo</a>
+      <a href="mailto:EMAIL_CUA_BAN" class="shimmer inline-flex bg-cream text-accent font-semibold px-7 py-3.5 rounded-full hover:bg-white transition-colors">EMAIL_CUA_BAN</a>
+      <a href="https://zalo.me/SO_ZALO" class="inline-flex border border-white/40 font-medium px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors">Zalo</a>
     </div>
   </div>
 </div></section>

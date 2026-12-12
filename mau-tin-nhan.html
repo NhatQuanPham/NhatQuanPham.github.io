@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FF6B2B">
+<meta name="theme-color" content="#590907">
 <title>Mẫu tin nhắn - Phạm Nhật Quân</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +26,7 @@ tailwind.config = {
   theme: {
     extend: {
       fontFamily: { display: ['Be Vietnam Pro','sans-serif'], body: ['Be Vietnam Pro','sans-serif'] },
-      colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+      colors: { accent: '#590907', 'accent-light': '#7A1210', cream: '#E8D2B5', 'cream-light': '#F6ECE0', 'sage': '#A5A79B' }
     }
   }
 }
@@ -45,7 +45,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 /* scrollbar */
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#FF6B2B;border-radius:99px}
+::-webkit-scrollbar-thumb{background:#590907;border-radius:99px}
 
 /* nav underline animation */
 .nl{position:relative}
@@ -57,8 +57,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 </style>
 </head>
 
-<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
-<header x-show="showNav" x-cloak class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-900">
+<body class="bg-cream-light dark:bg-zinc-950 text-[#2A100F] dark:text-zinc-100 antialiased">
+<header x-show="showNav" x-cloak class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-cream-light/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-sage/40 dark:border-zinc-900">
   <nav class="max-w-[1800px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between" aria-label="Menu chính">
     <a href="index.html#hero" class="font-display font-bold text-xl tracking-tight"><span class="text-zinc-900 dark:text-white">nhật</span><span class="text-accent">quân</span></a>
     <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
@@ -71,7 +71,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       <button @click="mm=!mm" class="md:hidden w-8 h-8 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" :aria-expanded="mm" aria-label="Mở menu"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </nav>
-  <div x-show="mm" x-cloak class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+  <div x-show="mm" x-cloak class="md:hidden bg-cream-light dark:bg-zinc-950 border-t border-sage/40 dark:border-zinc-900">
     <ul class="flex flex-col px-6 py-4 gap-3 text-sm font-medium" role="list">
       <li><a href="index.html#services" @click="mm=false" class="block hover:text-accent">Việc mình làm</a></li>
       <li><a href="index.html#about" @click="mm=false" class="block hover:text-accent">Giới thiệu</a></li>
@@ -209,22 +209,22 @@ var cur = Number(localStorage.getItem("activeSheet") || 0);
 if (cur < 0 || cur >= SHEETS.length) cur = 0;
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function show(t){return esc(t).replace(/\{([^}]+)\}/g,'<span class="bg-amber-200 text-amber-900 px-1 rounded font-medium">$1</span>')}
+function show(t){return esc(t).replace(/\{([^}]+)\}/g,'<span class="bg-cream text-accent dark:bg-accent/40 dark:text-cream px-1 rounded font-semibold">$1</span>')}
 function plain(t){return t.replace(/\{([^}]+)\}/g,"$1")}
 
 function render(){
   document.getElementById("tabs").innerHTML = SHEETS.map(function(sh, idx){
     var on = idx === cur;
-    return '<button type="button" data-sheet="'+idx+'" class="flex-none text-xs sm:text-sm px-4 py-1.5 rounded-full border transition-colors '+(on?'bg-accent text-white border-accent font-semibold shadow-sm':'border-zinc-300 dark:border-zinc-700 hover:border-accent')+'">'+sh.name+'</button>';
+    return '<button type="button" data-sheet="'+idx+'" class="flex-none text-xs sm:text-sm px-4 py-1.5 rounded-full border transition-colors '+(on?'bg-accent text-white border-accent font-semibold shadow-sm':'border-sage text-[#2A100F] dark:text-zinc-200 dark:border-zinc-700 hover:border-accent')+'">'+sh.name+'</button>';
   }).join("");
 
   var blocks = SHEETS[cur].blocks;
   var h = "";
   blocks.forEach(function(items, bIdx){
-    h += '<section class="break-inside-avoid mb-3 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2.5 bg-zinc-50/70 dark:bg-zinc-900/50">';
+    h += '<section class="break-inside-avoid mb-3 border border-sage/60 dark:border-zinc-800 rounded-xl p-2.5 bg-cream/75 dark:bg-zinc-900/50">';
     h += '<div class="space-y-1.5">';
     items.forEach(function(x, iIdx){
-      h += '<div class="bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-lg p-2.5 flex flex-col gap-1.5">';
+      h += '<div class="bg-[#FCF8F3] dark:bg-zinc-950 border border-sage/45 dark:border-zinc-800 rounded-lg p-2.5 flex flex-col gap-1.5">';
       h += '<p class="text-[13px] leading-snug text-zinc-800 dark:text-zinc-200 whitespace-pre-line">'+show(x)+'</p>';
       h += '<div class="flex justify-end"><button type="button" class="cp text-[11px] font-medium border border-accent text-accent hover:bg-accent hover:text-white transition-colors rounded-md px-2.5 py-0.5 min-w-[60px]" data-b="'+bIdx+'" data-i="'+iIdx+'">Chép</button></div>';
       h += '</div>';
