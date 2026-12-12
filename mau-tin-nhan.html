@@ -8,8 +8,8 @@
 <meta property="og:title" content="Phạm Nhật Quân - Chăm sóc khách hàng">
 <meta property="og:description" content="Giải đáp nhanh, rõ ràng và lịch sự cho khách hàng.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="favicon.png?v=20">
-<link rel="apple-touch-icon" href="favicon.png?v=20">
+<link rel="icon" type="image/png" href="favicon.png?v=21">
+<link rel="apple-touch-icon" href="favicon.png?v=21">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#640312">
 <title>Mẫu tin nhắn - Phạm Nhật Quân</title>
@@ -65,7 +65,7 @@ body{transition:background-color .3s,color .3s}
 <header x-show="showNav" x-cloak class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-crimson/95 dark:bg-zinc-950/95 text-cream backdrop-blur-md border-b border-cream/15 dark:border-zinc-900">
   <nav class="max-w-[1800px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between" aria-label="Menu chính">
     <a href="index.html#hero" class="flex items-center hover:opacity-90 transition-opacity" title="Trang chủ">
-      <img src="logo.png?v=20" alt="Nhật Quân" class="h-9 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,233,213,0.45)]">
+      <img src="logo.png?v=21" alt="Nhật Quân" class="h-9 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,233,213,0.45)]">
     </a>
     <ul class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider" role="list">
       <li><a href="index.html#hero" class="nl text-cream/80 hover:text-cream transition-colors">Trang chủ</a></li>
@@ -85,12 +85,11 @@ body{transition:background-color .3s,color .3s}
 
 <main class="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-6 pb-10 transition-all" :class="showNav ? 'pt-[4.5rem]' : 'pt-4'">
   <div class="flex items-center justify-between gap-2 mb-3">
-    <div id="tabs" class="hidden flex-wrap gap-2"></div>
+    <div id="tabs" class="flex flex-wrap gap-2"></div>
     <div class="flex items-center gap-2 flex-wrap flex-none ml-auto">
       <button type="button" id="editModeBtn" class="hidden text-xs font-semibold px-3 py-1 rounded-full border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-crimson transition-colors">Tùy chỉnh</button>
-      <button type="button" id="lockBtn" class="hidden text-xs font-semibold px-3 py-1 rounded-full border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-crimson transition-colors" title="Khóa lại mục mẫu tin nhắn">Khóa</button>
       <a x-show="!showNav" href="index.html#hero" class="flex items-center mr-1 hover:opacity-85 transition-opacity" title="Về trang chủ">
-        <img src="logo.png?v=20" alt="Nhật Quân" class="h-8 w-auto object-contain">
+        <img src="logo.png?v=21" alt="Nhật Quân" class="h-8 w-auto object-contain">
       </a>
       <button @click="showNav=!showNav" class="w-8 h-8 flex items-center justify-center rounded-full border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 hover:border-crimson transition-colors" :title="showNav?'Ẩn thanh menu':'Hiện thanh menu'" :aria-label="showNav?'Ẩn thanh menu':'Hiện thanh menu'">
         <svg x-show="!showNav" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -120,22 +119,7 @@ body{transition:background-color .3s,color .3s}
     </div>
   </div>
 
-  <div id="gateBox" class="max-w-md mx-auto mt-10 rounded-2xl border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 p-6 shadow-sm">
-    <div class="flex items-center gap-3 mb-4">
-      <img src="logo.png?v=20" alt="" class="h-9 w-auto object-contain">
-      <div>
-        <h1 class="text-base font-bold text-zinc-900 dark:text-white">Mở khóa Mẫu tin nhắn</h1>
-        <p class="text-xs text-zinc-500 dark:text-zinc-400">Nhập mật khẩu để xem và sao chép mẫu</p>
-      </div>
-    </div>
-    <form id="unlockForm" class="space-y-3">
-      <input type="password" id="gatePassInput" autocomplete="current-password" placeholder="Nhập mật khẩu..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-line dark:border-zinc-700 bg-paper dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-crimson">
-      <div id="gateError" class="text-xs font-semibold text-red-600 dark:text-red-400 min-h-[18px]"></div>
-      <button type="submit" class="w-full py-2.5 rounded-xl bg-crimson text-cream text-sm font-semibold hover:bg-crimson-dark transition-colors">Mở khóa</button>
-    </form>
-  </div>
-
-  <div id="list" class="hidden columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-3"></div>
+  <div id="list" class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-3"></div>
 </main>
 
 <!-- Modal sửa / thêm nội dung mẫu tin nhắn -->
@@ -292,10 +276,6 @@ function plain(t){return t.replace(/\{([^}]+)\}/g,"$1")}
 function syncToolbarVisibility() {
   var tb = document.getElementById("editToolbar");
   var btn = document.getElementById("editModeBtn");
-  if (!isUnlocked()) {
-    tb.classList.add("hidden");
-    return;
-  }
   if (editMode) {
     tb.classList.remove("hidden");
     btn.classList.add("bg-crimson", "text-cream", "border-crimson");
@@ -645,106 +625,9 @@ document.addEventListener("click",function(e){
   }
 });
 
-var GATE_PW_HASH = "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3";
-var GATE_SESSION_KEY = "mauTinNhanUnlockedV1";
-
-function sha256Hex(str) {
-  if (window.crypto && window.crypto.subtle) {
-    var enc = new TextEncoder().encode(str);
-    return window.crypto.subtle.digest("SHA-256", enc).then(function(buf){
-      var bytes = new Uint8Array(buf);
-      var out = "";
-      for (var i = 0; i < bytes.length; i++) {
-        out += bytes[i].toString(16).padStart(2, "0");
-      }
-      return out;
-    });
-  }
-  var h = 2166136261;
-  for (var i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return Promise.resolve((h >>> 0).toString(16));
-}
-
-function isUnlocked() {
-  return sessionStorage.getItem(GATE_SESSION_KEY) === GATE_PW_HASH;
-}
-
-function syncGateUI() {
-  var unlocked = isUnlocked();
-  var gateBox = document.getElementById("gateBox");
-  var tabsEl = document.getElementById("tabs");
-  var listEl = document.getElementById("list");
-  var lockBtn = document.getElementById("lockBtn");
-  if (unlocked) {
-    gateBox.classList.add("hidden");
-    tabsEl.classList.remove("hidden");
-    tabsEl.classList.add("flex");
-    listEl.classList.remove("hidden");
-    lockBtn.classList.remove("hidden");
-    render();
-  } else {
-    gateBox.classList.remove("hidden");
-    tabsEl.classList.add("hidden");
-    tabsEl.classList.remove("flex");
-    listEl.classList.add("hidden");
-    lockBtn.classList.add("hidden");
-    var inp = document.getElementById("gatePassInput");
-    if (inp) { inp.value = ""; setTimeout(function(){ inp.focus(); }, 30); }
-  }
-}
-
-document.getElementById("unlockForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var val = document.getElementById("gatePassInput").value || "";
-  var errEl = document.getElementById("gateError");
-  sha256Hex(val).then(function(digest){
-    if (digest === GATE_PW_HASH) {
-      sessionStorage.setItem(GATE_SESSION_KEY, GATE_PW_HASH);
-      errEl.textContent = "";
-      syncGateUI();
-    } else {
-      errEl.textContent = "Mật khẩu chưa đúng.";
-    }
-  });
-});
-
-document.getElementById("lockBtn").addEventListener("click", function(){
-  sessionStorage.removeItem(GATE_SESSION_KEY);
-  syncGateUI();
-});
-
-syncGateUI();
-
-    return;
-  }
-  if(b.classList.contains("cp")){
-    var text = SHEETS[cur].blocks[b.dataset.b][b.dataset.i];
-    cp(plain(text)).then(function(){
-      b.textContent="Đã chép";
-      b.classList.add("bg-crimson","text-cream");
-      setTimeout(function(){b.textContent="Chép";b.classList.remove("bg-crimson","text-cream")},1500);
-    },function(){b.textContent="Lỗi chép"});
-  }
-});
-
+document.getElementById("editModeBtn").classList.remove("hidden");
+syncToolbarVisibility();
 render();
-
-var _origSyncGateUI = syncGateUI;
-syncGateUI = function() {
-  _origSyncGateUI();
-  var editBtn = document.getElementById("editModeBtn");
-  if (isUnlocked()) {
-    editBtn.classList.remove("hidden");
-  } else {
-    editBtn.classList.add("hidden");
-    editMode = false;
-  }
-  syncToolbarVisibility();
-};
-syncGateUI();
 </script>
 
 <script>
