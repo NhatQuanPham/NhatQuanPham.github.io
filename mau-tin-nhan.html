@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Phạm Nhật Quân - Nhân viên Chăm sóc khách hàng. Giới thiệu bản thân và bộ mẫu tin nhắn trả lời khách.">
+<meta name="description" content="Phạm Nhật Quân - Nhân viên Chăm sóc khách hàng và bộ mẫu tin nhắn trả lời khách.">
 <meta name="author" content="Phạm Nhật Quân">
 <meta property="og:title" content="Phạm Nhật Quân - Chăm sóc khách hàng">
 <meta property="og:description" content="Giải đáp nhanh, rõ ràng và lịch sự cho khách hàng.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="favicon.png?v=14">
-<link rel="apple-touch-icon" href="favicon.png?v=14">
+<link rel="icon" type="image/png" href="favicon.png?v=20">
+<link rel="apple-touch-icon" href="favicon.png?v=20">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#640312">
 <title>Mẫu tin nhắn - Phạm Nhật Quân</title>
@@ -55,6 +55,8 @@ body{transition:background-color .3s,color .3s}
 .nl:hover::after,.nl.on::after{width:100%}
 .nl.on{font-weight:600}
 
+.drag-over{outline:2px dashed #640312;outline-offset:2px}
+
 [x-cloak]{display:none!important}
 </style>
 </head>
@@ -63,7 +65,7 @@ body{transition:background-color .3s,color .3s}
 <header x-show="showNav" x-cloak class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-crimson/95 dark:bg-zinc-950/95 text-cream backdrop-blur-md border-b border-cream/15 dark:border-zinc-900">
   <nav class="max-w-[1800px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between" aria-label="Menu chính">
     <a href="index.html#hero" class="flex items-center hover:opacity-90 transition-opacity" title="Trang chủ">
-      <img src="logo.png?v=14" alt="Nhật Quân" class="h-9 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,233,213,0.45)]">
+      <img src="logo.png?v=20" alt="Nhật Quân" class="h-9 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,233,213,0.45)]">
     </a>
     <ul class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider" role="list">
       <li><a href="index.html#hero" class="nl text-cream/80 hover:text-cream transition-colors">Trang chủ</a></li>
@@ -81,12 +83,14 @@ body{transition:background-color .3s,color .3s}
   </div>
 </header>
 
-<main class="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-6 pb-8 transition-all" :class="showNav ? 'pt-[4.5rem]' : 'pt-4'">
+<main class="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-6 pb-10 transition-all" :class="showNav ? 'pt-[4.5rem]' : 'pt-4'">
   <div class="flex items-center justify-between gap-2 mb-3">
-    <div id="tabs" class="flex flex-wrap gap-2"></div>
-    <div class="flex items-center gap-2.5 flex-none">
+    <div id="tabs" class="hidden flex-wrap gap-2"></div>
+    <div class="flex items-center gap-2 flex-wrap flex-none ml-auto">
+      <button type="button" id="editModeBtn" class="hidden text-xs font-semibold px-3 py-1 rounded-full border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-crimson transition-colors">Tùy chỉnh</button>
+      <button type="button" id="lockBtn" class="hidden text-xs font-semibold px-3 py-1 rounded-full border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-crimson transition-colors" title="Khóa lại mục mẫu tin nhắn">Khóa</button>
       <a x-show="!showNav" href="index.html#hero" class="flex items-center mr-1 hover:opacity-85 transition-opacity" title="Về trang chủ">
-        <img src="logo.png?v=14" alt="Nhật Quân" class="h-8 w-auto object-contain">
+        <img src="logo.png?v=20" alt="Nhật Quân" class="h-8 w-auto object-contain">
       </a>
       <button @click="showNav=!showNav" class="w-8 h-8 flex items-center justify-center rounded-full border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 hover:border-crimson transition-colors" :title="showNav?'Ẩn thanh menu':'Hiện thanh menu'" :aria-label="showNav?'Ẩn thanh menu':'Hiện thanh menu'">
         <svg x-show="!showNav" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -98,8 +102,56 @@ body{transition:background-color .3s,color .3s}
       </button>
     </div>
   </div>
-  <div id="list" class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-3"></div>
+
+  <!-- Thanh công cụ chỉnh sửa sheet & bố cục (chỉ hiện khi bật Tùy chỉnh) -->
+  <div id="editToolbar" class="hidden mb-3 rounded-xl border border-line dark:border-zinc-800 bg-[#F4EAE7] dark:bg-zinc-900/75 p-2.5 flex flex-wrap items-center gap-2">
+    <button type="button" id="addSheetBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-crimson text-cream hover:bg-crimson-dark transition-colors">+ Thêm sheet</button>
+    <button type="button" id="renameSheetBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-line dark:border-zinc-700 bg-card dark:bg-zinc-950 hover:border-crimson transition-colors">Đổi tên sheet</button>
+    <button type="button" id="moveSheetLeftBtn" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-line dark:border-zinc-700 bg-card dark:bg-zinc-950 hover:border-crimson transition-colors" title="Chuyển sheet sang trái">◀</button>
+    <button type="button" id="moveSheetRightBtn" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-line dark:border-zinc-700 bg-card dark:bg-zinc-950 hover:border-crimson transition-colors" title="Chuyển sheet sang phải">▶</button>
+    <button type="button" id="deleteSheetBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 hover:bg-red-100 transition-colors">Xóa sheet</button>
+    <span class="h-4 w-px bg-line dark:bg-zinc-700 mx-0.5"></span>
+    <button type="button" id="addBlockBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-crimson text-cream hover:bg-crimson-dark transition-colors">+ Thêm cột/nhóm</button>
+    <div class="ml-auto flex flex-wrap items-center gap-1.5">
+      <button type="button" id="exportJsonBtn" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-line dark:border-zinc-700 bg-card dark:bg-zinc-950 hover:border-crimson transition-colors">Xuất JSON</button>
+      <button type="button" id="importJsonBtn" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-line dark:border-zinc-700 bg-card dark:bg-zinc-950 hover:border-crimson transition-colors">Nhập JSON</button>
+      <button type="button" id="resetDefaultBtn" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-line dark:border-zinc-700 bg-card dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300 hover:border-crimson transition-colors">Khôi phục gốc</button>
+      <input type="file" id="importJsonFile" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+
+  <div id="gateBox" class="max-w-md mx-auto mt-10 rounded-2xl border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 p-6 shadow-sm">
+    <div class="flex items-center gap-3 mb-4">
+      <img src="logo.png?v=20" alt="" class="h-9 w-auto object-contain">
+      <div>
+        <h1 class="text-base font-bold text-zinc-900 dark:text-white">Mở khóa Mẫu tin nhắn</h1>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400">Nhập mật khẩu để xem và sao chép mẫu</p>
+      </div>
+    </div>
+    <form id="unlockForm" class="space-y-3">
+      <input type="password" id="gatePassInput" autocomplete="current-password" placeholder="Nhập mật khẩu..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-line dark:border-zinc-700 bg-paper dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-crimson">
+      <div id="gateError" class="text-xs font-semibold text-red-600 dark:text-red-400 min-h-[18px]"></div>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-crimson text-cream text-sm font-semibold hover:bg-crimson-dark transition-colors">Mở khóa</button>
+    </form>
+  </div>
+
+  <div id="list" class="hidden columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-3"></div>
 </main>
+
+<!-- Modal sửa / thêm nội dung mẫu tin nhắn -->
+<div id="msgModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="w-full max-w-lg rounded-2xl border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 p-5 shadow-xl space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 id="msgModalTitle" class="text-sm font-bold text-zinc-900 dark:text-white">Chỉnh sửa mẫu tin nhắn</h2>
+      <button type="button" id="closeMsgModalBtn" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-white text-lg leading-none px-1">&times;</button>
+    </div>
+    <textarea id="msgModalTextarea" rows="7" placeholder="Nhập nội dung mẫu tin nhắn..." class="w-full text-sm p-3 rounded-xl border border-line dark:border-zinc-700 bg-paper dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-crimson"></textarea>
+    <div class="flex justify-end gap-2">
+      <button type="button" id="cancelMsgModalBtn" class="px-3.5 py-1.5 rounded-lg border border-line dark:border-zinc-700 text-xs font-semibold">Hủy</button>
+      <button type="button" id="saveMsgModalBtn" class="px-4 py-1.5 rounded-lg bg-crimson text-cream text-xs font-semibold hover:bg-crimson-dark">Lưu mẫu</button>
+    </div>
+  </div>
+</div>
 
 <script>
 function app() {
@@ -206,29 +258,95 @@ var SHEETS = [
   }
 ];
 
+var DEFAULT_SHEETS_DATA = JSON.parse(JSON.stringify(SHEETS));
+var CUSTOM_SHEETS_KEY = "customSheetsDataV1";
+
+function loadSheets() {
+  try {
+    var raw = localStorage.getItem(CUSTOM_SHEETS_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_SHEETS_DATA));
+}
+
+function persistSheets() {
+  localStorage.setItem(CUSTOM_SHEETS_KEY, JSON.stringify(SHEETS));
+}
+
+SHEETS = loadSheets();
+
+var editMode = false;
+var dragState = null;
+var modalTarget = null; // { bIdx, iIdx } where iIdx === null means new item in block bIdx
+
 var cur = Number(localStorage.getItem("activeSheet") || 0);
 if (cur < 0 || cur >= SHEETS.length) cur = 0;
 
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function show(t){return esc(t).replace(/\{([^}]+)\}/g,'<span class="bg-red-100 text-accent dark:bg-red-950/80 dark:text-red-200 px-1 rounded font-semibold">$1</span>')}
 function plain(t){return t.replace(/\{([^}]+)\}/g,"$1")}
 
+function syncToolbarVisibility() {
+  var tb = document.getElementById("editToolbar");
+  var btn = document.getElementById("editModeBtn");
+  if (!isUnlocked()) {
+    tb.classList.add("hidden");
+    return;
+  }
+  if (editMode) {
+    tb.classList.remove("hidden");
+    btn.classList.add("bg-crimson", "text-cream", "border-crimson");
+    btn.classList.remove("bg-card", "text-zinc-700");
+    btn.textContent = "Xong tùy chỉnh";
+  } else {
+    tb.classList.add("hidden");
+    btn.classList.remove("bg-crimson", "text-cream", "border-crimson");
+    btn.classList.add("bg-card", "text-zinc-700");
+    btn.textContent = "Tùy chỉnh";
+  }
+}
+
 function render(){
+  if (cur < 0 || cur >= SHEETS.length) cur = 0;
   document.getElementById("tabs").innerHTML = SHEETS.map(function(sh, idx){
     var on = idx === cur;
-    return '<button type="button" data-sheet="'+idx+'" class="flex-none text-xs sm:text-sm px-4 py-1.5 rounded-full border transition-colors '+(on?'bg-crimson text-cream border-crimson font-semibold shadow-sm':'border-line bg-card text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700 hover:border-crimson')+'">'+sh.name+'</button>';
+    return '<button type="button" data-sheet="'+idx+'" class="flex-none text-xs sm:text-sm px-4 py-1.5 rounded-full border transition-colors '+(on?'bg-crimson text-cream border-crimson font-semibold shadow-sm':'border-line bg-card text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700 hover:border-crimson')+'">'+esc(sh.name)+'</button>';
   }).join("");
 
-  var blocks = SHEETS[cur].blocks;
+  var blocks = SHEETS[cur].blocks || [];
   var h = "";
   blocks.forEach(function(items, bIdx){
-    h += '<section class="break-inside-avoid mb-3 border border-line dark:border-zinc-800 rounded-xl p-2.5 bg-[#F4EAE7] dark:bg-zinc-900/55">';
+    h += '<section class="block-card break-inside-avoid mb-3 border border-line dark:border-zinc-800 rounded-xl p-2.5 bg-[#F4EAE7] dark:bg-zinc-900/55" data-b="'+bIdx+'" '+(editMode?'draggable="true"':'')+'>';
+    if (editMode) {
+      h += '<div class="flex items-center justify-between gap-1 mb-2 pb-1.5 border-b border-line/70 dark:border-zinc-800 text-[11px]">';
+      h += '<span class="font-semibold text-zinc-600 dark:text-zinc-400 cursor-grab">⋮⋮ Nhóm '+(bIdx+1)+'</span>';
+      h += '<div class="flex items-center gap-1">';
+      h += '<button type="button" class="blk-up px-1.5 py-0.5 rounded border border-line dark:border-zinc-700 bg-card dark:bg-zinc-950 hover:border-crimson" data-b="'+bIdx+'" title="Lên/trước">↑</button>';
+      h += '<button type="button" class="blk-dn px-1.5 py-0.5 rounded border border-line dark:border-zinc-700 bg-card dark:bg-zinc-950 hover:border-crimson" data-b="'+bIdx+'" title="Xuống/sau">↓</button>';
+      h += '<button type="button" class="add-item px-2 py-0.5 rounded bg-crimson text-cream font-semibold hover:bg-crimson-dark" data-b="'+bIdx+'">+ Mẫu</button>';
+      h += '<button type="button" class="del-blk px-1.5 py-0.5 rounded border border-red-300 text-red-700 dark:text-red-300 hover:bg-red-50" data-b="'+bIdx+'" title="Xóa nhóm">✕</button>';
+      h += '</div></div>';
+    }
     h += '<div class="space-y-1.5">';
     items.forEach(function(x, iIdx){
-      h += '<div class="bg-card dark:bg-zinc-950 border border-line/85 dark:border-zinc-800 rounded-lg p-2.5 flex flex-col gap-1.5">';
+      h += '<div class="msg-item bg-card dark:bg-zinc-950 border border-line/85 dark:border-zinc-800 rounded-lg p-2.5 flex flex-col gap-1.5" data-b="'+bIdx+'" data-i="'+iIdx+'" '+(editMode?'draggable="true"':'')+'>';
       h += '<p class="text-[15px] sm:text-base leading-relaxed text-zinc-800 dark:text-zinc-200 whitespace-pre-line">'+show(x)+'</p>';
-      h += '<div class="flex justify-end"><button type="button" class="cp text-[11px] font-semibold border border-crimson text-crimson dark:text-red-300 dark:border-red-400 hover:bg-crimson hover:text-cream transition-colors rounded-md px-2.5 py-0.5 min-w-[60px]" data-b="'+bIdx+'" data-i="'+iIdx+'">Chép</button></div>';
-      h += '</div>';
+      h += '<div class="flex items-center justify-between gap-2">';
+      if (editMode) {
+        h += '<div class="flex items-center gap-1 text-[11px]">';
+        h += '<button type="button" class="item-up px-1.5 py-0.5 rounded border border-line dark:border-zinc-700 hover:border-crimson" data-b="'+bIdx+'" data-i="'+iIdx+'" title="Lên">↑</button>';
+        h += '<button type="button" class="item-dn px-1.5 py-0.5 rounded border border-line dark:border-zinc-700 hover:border-crimson" data-b="'+bIdx+'" data-i="'+iIdx+'" title="Xuống">↓</button>';
+        h += '<button type="button" class="edit-item px-2 py-0.5 rounded border border-line dark:border-zinc-700 hover:border-crimson font-medium" data-b="'+bIdx+'" data-i="'+iIdx+'">Sửa</button>';
+        h += '<button type="button" class="del-item px-1.5 py-0.5 rounded border border-red-300 text-red-700 dark:text-red-300 hover:bg-red-50" data-b="'+bIdx+'" data-i="'+iIdx+'" title="Xóa mẫu">✕</button>';
+        h += '</div>';
+      } else {
+        h += '<span></span>';
+      }
+      h += '<button type="button" class="cp text-[11px] font-semibold border border-crimson text-crimson dark:text-red-300 dark:border-red-400 hover:bg-crimson hover:text-cream transition-colors rounded-md px-2.5 py-0.5 min-w-[60px]" data-b="'+bIdx+'" data-i="'+iIdx+'">Chép</button>';
+      h += '</div></div>';
     });
     h += '</div></section>';
   });
@@ -249,6 +367,216 @@ function cp(t){
   });
 }
 
+function openMsgModal(bIdx, iIdx) {
+  modalTarget = { bIdx: bIdx, iIdx: iIdx };
+  var isNew = (iIdx === null || iIdx === undefined);
+  document.getElementById("msgModalTitle").textContent = isNew ? "Thêm mẫu tin nhắn mới" : "Sửa mẫu tin nhắn";
+  document.getElementById("msgModalTextarea").value = isNew ? "" : (SHEETS[cur].blocks[bIdx][iIdx] || "");
+  document.getElementById("msgModal").classList.remove("hidden");
+  setTimeout(function(){ document.getElementById("msgModalTextarea").focus(); }, 20);
+}
+
+function closeMsgModal() {
+  modalTarget = null;
+  document.getElementById("msgModal").classList.add("hidden");
+}
+
+document.getElementById("closeMsgModalBtn").addEventListener("click", closeMsgModal);
+document.getElementById("cancelMsgModalBtn").addEventListener("click", closeMsgModal);
+document.getElementById("saveMsgModalBtn").addEventListener("click", function(){
+  if (!modalTarget) return;
+  var txt = document.getElementById("msgModalTextarea").value.trim();
+  if (!txt) { closeMsgModal(); return; }
+  var bIdx = modalTarget.bIdx;
+  var iIdx = modalTarget.iIdx;
+  if (!SHEETS[cur].blocks[bIdx]) SHEETS[cur].blocks[bIdx] = [];
+  if (iIdx === null || iIdx === undefined) {
+    SHEETS[cur].blocks[bIdx].push(txt);
+  } else {
+    SHEETS[cur].blocks[bIdx][iIdx] = txt;
+  }
+  persistSheets();
+  closeMsgModal();
+  render();
+});
+
+document.getElementById("editModeBtn").addEventListener("click", function(){
+  editMode = !editMode;
+  syncToolbarVisibility();
+  render();
+});
+
+// Sheet actions
+document.getElementById("addSheetBtn").addEventListener("click", function(){
+  var name = prompt("Nhập tên sheet mới:", "📄 Sheet mới");
+  if (!name || !name.trim()) return;
+  SHEETS.push({ name: name.trim(), blocks: [[""]] });
+  SHEETS[SHEETS.length - 1].blocks = [["Nhập nội dung mẫu tin nhắn đầu tiên tại đây."]];
+  cur = SHEETS.length - 1;
+  localStorage.setItem("activeSheet", cur);
+  persistSheets();
+  render();
+});
+
+document.getElementById("renameSheetBtn").addEventListener("click", function(){
+  if (!SHEETS[cur]) return;
+  var name = prompt("Đổi tên sheet hiện tại:", SHEETS[cur].name);
+  if (!name || !name.trim()) return;
+  SHEETS[cur].name = name.trim();
+  persistSheets();
+  render();
+});
+
+document.getElementById("moveSheetLeftBtn").addEventListener("click", function(){
+  if (cur <= 0) return;
+  var tmp = SHEETS[cur - 1];
+  SHEETS[cur - 1] = SHEETS[cur];
+  SHEETS[cur] = tmp;
+  cur -= 1;
+  localStorage.setItem("activeSheet", cur);
+  persistSheets();
+  render();
+});
+
+document.getElementById("moveSheetRightBtn").addEventListener("click", function(){
+  if (cur >= SHEETS.length - 1) return;
+  var tmp = SHEETS[cur + 1];
+  SHEETS[cur + 1] = SHEETS[cur];
+  SHEETS[cur] = tmp;
+  cur += 1;
+  localStorage.setItem("activeSheet", cur);
+  persistSheets();
+  render();
+});
+
+document.getElementById("deleteSheetBtn").addEventListener("click", function(){
+  if (SHEETS.length <= 1) { alert("Cần giữ ít nhất 1 sheet."); return; }
+  if (!confirm('Xóa sheet "' + SHEETS[cur].name + '"?')) return;
+  SHEETS.splice(cur, 1);
+  if (cur >= SHEETS.length) cur = SHEETS.length - 1;
+  localStorage.setItem("activeSheet", cur);
+  persistSheets();
+  render();
+});
+
+document.getElementById("addBlockBtn").addEventListener("click", function(){
+  SHEETS[cur].blocks.push(["Nội dung mẫu tin nhắn mới."]);
+  persistSheets();
+  render();
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify(SHEETS, null, 2)], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "mau-tin-nhan-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("importJsonBtn").addEventListener("click", function(){
+  document.getElementById("importJsonFile").click();
+});
+
+document.getElementById("importJsonFile").addEventListener("change", function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var data = JSON.parse(reader.result);
+      if (!Array.isArray(data) || !data.length) throw new Error("Invalid");
+      SHEETS = data;
+      cur = 0;
+      localStorage.setItem("activeSheet", cur);
+      persistSheets();
+      render();
+      alert("Đã nhập dữ liệu thành công!");
+    } catch (err) {
+      alert("File JSON không hợp lệ.");
+    }
+  };
+  reader.readAsText(f);
+  e.target.value = "";
+});
+
+document.getElementById("resetDefaultBtn").addEventListener("click", function(){
+  if (!confirm("Khôi phục toàn bộ sheet và mẫu tin nhắn về bản gốc?")) return;
+  SHEETS = JSON.parse(JSON.stringify(DEFAULT_SHEETS_DATA));
+  cur = 0;
+  localStorage.setItem("activeSheet", cur);
+  persistSheets();
+  render();
+});
+
+// Drag and drop for blocks and items in editMode
+document.addEventListener("dragstart", function(e){
+  if (!editMode) return;
+  var itemEl = e.target.closest(".msg-item");
+  if (itemEl) {
+    dragState = { type: "item", b: Number(itemEl.dataset.b), i: Number(itemEl.dataset.i) };
+    e.dataTransfer.effectAllowed = "move";
+    return;
+  }
+  var blkEl = e.target.closest(".block-card");
+  if (blkEl) {
+    dragState = { type: "block", b: Number(blkEl.dataset.b) };
+    e.dataTransfer.effectAllowed = "move";
+  }
+});
+
+document.addEventListener("dragover", function(e){
+  if (!editMode || !dragState) return;
+  var target = e.target.closest(dragState.type === "item" ? ".msg-item, .block-card" : ".block-card");
+  if (target) {
+    e.preventDefault();
+    target.classList.add("drag-over");
+  }
+});
+
+document.addEventListener("dragleave", function(e){
+  var target = e.target.closest(".msg-item, .block-card");
+  if (target) target.classList.remove("drag-over");
+});
+
+document.addEventListener("drop", function(e){
+  if (!editMode || !dragState) return;
+  document.querySelectorAll(".drag-over").forEach(function(el){ el.classList.remove("drag-over"); });
+  var blocks = SHEETS[cur].blocks;
+  if (dragState.type === "item") {
+    var targetItem = e.target.closest(".msg-item");
+    var targetBlk = e.target.closest(".block-card");
+    var srcText = blocks[dragState.b][dragState.i];
+    blocks[dragState.b].splice(dragState.i, 1);
+    if (targetItem) {
+      var tb = Number(targetItem.dataset.b);
+      var ti = Number(targetItem.dataset.i);
+      if (tb === dragState.b && ti > dragState.i) ti -= 1;
+      blocks[tb].splice(ti, 0, srcText);
+    } else if (targetBlk) {
+      var tb2 = Number(targetBlk.dataset.b);
+      blocks[tb2].push(srcText);
+    } else {
+      blocks[dragState.b].splice(dragState.i, 0, srcText);
+    }
+    persistSheets();
+    render();
+  } else if (dragState.type === "block") {
+    var tBlk = e.target.closest(".block-card");
+    if (tBlk) {
+      var destB = Number(tBlk.dataset.b);
+      if (destB !== dragState.b) {
+        var movedBlk = blocks.splice(dragState.b, 1)[0];
+        blocks.splice(destB, 0, movedBlk);
+        persistSheets();
+        render();
+      }
+    }
+  }
+  dragState = null;
+});
+
 document.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   if(b.dataset.sheet !== undefined){
@@ -264,10 +592,159 @@ document.addEventListener("click",function(e){
       b.classList.add("bg-crimson","text-cream");
       setTimeout(function(){b.textContent="Chép";b.classList.remove("bg-crimson","text-cream")},1500);
     },function(){b.textContent="Lỗi chép"});
+    return;
+  }
+  if (!editMode) return;
+  var bIdx = Number(b.dataset.b);
+  var iIdx = Number(b.dataset.i);
+  var blocks = SHEETS[cur].blocks;
+
+  if (b.classList.contains("add-item")) {
+    openMsgModal(bIdx, null);
+  } else if (b.classList.contains("edit-item")) {
+    openMsgModal(bIdx, iIdx);
+  } else if (b.classList.contains("del-item")) {
+    if (!confirm("Xóa mẫu tin nhắn này?")) return;
+    blocks[bIdx].splice(iIdx, 1);
+    if (!blocks[bIdx].length) blocks.splice(bIdx, 1);
+    persistSheets();
+    render();
+  } else if (b.classList.contains("item-up")) {
+    if (iIdx <= 0) return;
+    var tmpI = blocks[bIdx][iIdx - 1];
+    blocks[bIdx][iIdx - 1] = blocks[bIdx][iIdx];
+    blocks[bIdx][iIdx] = tmpI;
+    persistSheets();
+    render();
+  } else if (b.classList.contains("item-dn")) {
+    if (iIdx >= blocks[bIdx].length - 1) return;
+    var tmpI2 = blocks[bIdx][iIdx + 1];
+    blocks[bIdx][iIdx + 1] = blocks[bIdx][iIdx];
+    blocks[bIdx][iIdx] = tmpI2;
+    persistSheets();
+    render();
+  } else if (b.classList.contains("del-blk")) {
+    if (!confirm("Xóa nhóm mẫu tin nhắn này?")) return;
+    blocks.splice(bIdx, 1);
+    persistSheets();
+    render();
+  } else if (b.classList.contains("blk-up")) {
+    if (bIdx <= 0) return;
+    var tmpB = blocks[bIdx - 1];
+    blocks[bIdx - 1] = blocks[bIdx];
+    blocks[bIdx] = tmpB;
+    persistSheets();
+    render();
+  } else if (b.classList.contains("blk-dn")) {
+    if (bIdx >= blocks.length - 1) return;
+    var tmpB2 = blocks[bIdx + 1];
+    blocks[bIdx + 1] = blocks[bIdx];
+    blocks[bIdx] = tmpB2;
+    persistSheets();
+    render();
+  }
+});
+
+var GATE_PW_HASH = "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3";
+var GATE_SESSION_KEY = "mauTinNhanUnlockedV1";
+
+function sha256Hex(str) {
+  if (window.crypto && window.crypto.subtle) {
+    var enc = new TextEncoder().encode(str);
+    return window.crypto.subtle.digest("SHA-256", enc).then(function(buf){
+      var bytes = new Uint8Array(buf);
+      var out = "";
+      for (var i = 0; i < bytes.length; i++) {
+        out += bytes[i].toString(16).padStart(2, "0");
+      }
+      return out;
+    });
+  }
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Promise.resolve((h >>> 0).toString(16));
+}
+
+function isUnlocked() {
+  return sessionStorage.getItem(GATE_SESSION_KEY) === GATE_PW_HASH;
+}
+
+function syncGateUI() {
+  var unlocked = isUnlocked();
+  var gateBox = document.getElementById("gateBox");
+  var tabsEl = document.getElementById("tabs");
+  var listEl = document.getElementById("list");
+  var lockBtn = document.getElementById("lockBtn");
+  if (unlocked) {
+    gateBox.classList.add("hidden");
+    tabsEl.classList.remove("hidden");
+    tabsEl.classList.add("flex");
+    listEl.classList.remove("hidden");
+    lockBtn.classList.remove("hidden");
+    render();
+  } else {
+    gateBox.classList.remove("hidden");
+    tabsEl.classList.add("hidden");
+    tabsEl.classList.remove("flex");
+    listEl.classList.add("hidden");
+    lockBtn.classList.add("hidden");
+    var inp = document.getElementById("gatePassInput");
+    if (inp) { inp.value = ""; setTimeout(function(){ inp.focus(); }, 30); }
+  }
+}
+
+document.getElementById("unlockForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var val = document.getElementById("gatePassInput").value || "";
+  var errEl = document.getElementById("gateError");
+  sha256Hex(val).then(function(digest){
+    if (digest === GATE_PW_HASH) {
+      sessionStorage.setItem(GATE_SESSION_KEY, GATE_PW_HASH);
+      errEl.textContent = "";
+      syncGateUI();
+    } else {
+      errEl.textContent = "Mật khẩu chưa đúng.";
+    }
+  });
+});
+
+document.getElementById("lockBtn").addEventListener("click", function(){
+  sessionStorage.removeItem(GATE_SESSION_KEY);
+  syncGateUI();
+});
+
+syncGateUI();
+
+    return;
+  }
+  if(b.classList.contains("cp")){
+    var text = SHEETS[cur].blocks[b.dataset.b][b.dataset.i];
+    cp(plain(text)).then(function(){
+      b.textContent="Đã chép";
+      b.classList.add("bg-crimson","text-cream");
+      setTimeout(function(){b.textContent="Chép";b.classList.remove("bg-crimson","text-cream")},1500);
+    },function(){b.textContent="Lỗi chép"});
   }
 });
 
 render();
+
+var _origSyncGateUI = syncGateUI;
+syncGateUI = function() {
+  _origSyncGateUI();
+  var editBtn = document.getElementById("editModeBtn");
+  if (isUnlocked()) {
+    editBtn.classList.remove("hidden");
+  } else {
+    editBtn.classList.add("hidden");
+    editMode = false;
+  }
+  syncToolbarVisibility();
+};
+syncGateUI();
 </script>
 
 <script>
