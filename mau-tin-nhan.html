@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi" x-data="app()" :class="{'dark':dark}" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Phạm Nhật Quân - Nhân viên Chăm sóc khách hàng. Giới thiệu bản thân và bộ mẫu tin nhắn trả lời khách.">
+<meta name="author" content="Phạm Nhật Quân">
+<meta property="og:title" content="Phạm Nhật Quân - Chăm sóc khách hàng">
+<meta property="og:description" content="Giải đáp nhanh, rõ ràng và lịch sự cho khách hàng.">
+<meta property="og:type" content="website">
+<title>Mẫu tin nhắn - Phạm Nhật Quân</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { display: ['Be Vietnam Pro','sans-serif'], body: ['Be Vietnam Pro','sans-serif'] },
+      colors: { accent: '#FF6B2B', 'accent-light': '#FF8F5C' }
+    }
+  }
+}
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{font-family:'Be Vietnam Pro',sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:'Be Vietnam Pro',sans-serif}
+body{transition:background-color .3s,color .3s}
+
+/* noise overlay */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#FF6B2B;border-radius:99px}
+
+/* nav underline animation */
+.nl{position:relative}
+.nl::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:currentColor;transition:width .22s cubic-bezier(.4,0,.2,1)}
+.nl:hover::after,.nl.on::after{width:100%}
+.nl.on{font-weight:500}
+
+[x-cloak]{display:none!important}
+</style>
+</head>
+
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-900">
+  <nav class="max-w-[1600px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between" aria-label="Menu chính">
+    <a href="index.html#hero" class="font-display font-bold text-xl tracking-tight"><span class="text-zinc-900 dark:text-white">nhật</span><span class="text-accent">quân</span></a>
+    <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
+      <li><a href="index.html#services" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Việc mình làm</a></li>
+      <li><a href="index.html#about" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Giới thiệu</a></li>
+      <li><a href="mau-tin-nhan.html" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors on !text-zinc-900 dark:!text-white">Mẫu tin nhắn</a></li>
+      <li><a href="index.html#contact" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Liên hệ</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <button @click="dark=!dark" class="w-8 h-8 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors" :aria-label="dark?'Chế độ sáng':'Chế độ tối'">
+        <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg x-show="dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10l1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg>
+      </button>
+      <button @click="mm=!mm" class="md:hidden w-8 h-8 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" :aria-expanded="mm" aria-label="Mở menu"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+    <ul class="flex flex-col px-6 py-4 gap-3 text-sm font-medium" role="list">
+      <li><a href="index.html#services" @click="mm=false" class="block hover:text-accent">Việc mình làm</a></li>
+      <li><a href="index.html#about" @click="mm=false" class="block hover:text-accent">Giới thiệu</a></li>
+      <li><a href="mau-tin-nhan.html" class="block hover:text-accent">Mẫu tin nhắn</a></li>
+      <li><a href="index.html#contact" @click="mm=false" class="block hover:text-accent">Liên hệ</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 pt-18 pb-8" style="padding-top:4.5rem">
+  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <h1 class="font-display font-bold text-xl sm:text-2xl">Mẫu tin nhắn</h1>
+      <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Bấm “Chép” để dán vào chat. Chữ <mark class="bg-amber-200 text-amber-900 px-1 rounded">nền vàng</mark> là chỗ cần thay theo từng khách.</p>
+    </div>
+    <div id="fil" class="flex flex-wrap gap-1.5"></div>
+  </div>
+  <div id="list" class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-3.5"></div>
+</main>
+
+<footer class="relative z-10 border-t border-zinc-100 dark:border-zinc-900"><div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 text-xs text-zinc-400">© <span id="yr"></span> Phạm Nhật Quân. Giao diện: Folio của Laurent Begey, phân phối bởi <a href="https://themewagon.com/" target="_blank" rel="noopener" class="underline">ThemeWagon</a> (MIT).</div></footer>
+
+<script>
+function app() {
+  return {
+    dark: false,
+    mm: false,
+    init() {
+      this.dark = localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      this.$watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+      var y = document.getElementById('yr');
+      if (y) y.textContent = new Date().getFullYear();
+    }
+  }
+}
+
+var DATA=[
+{g:"Tình trạng đơn",t:"1. Khách hỏi tình trạng đơn",items:[
+"Dạ em kiểm tra thì đơn của chị đã được GUMAC chuyển đi từ ngày {HOMNAO} và đang trung chuyển đến bưu cục khu vực của chị ạ. Đơn gửi từ HCM đến {DENDAU} thường mất khoảng 4-6 ngày làm việc (không tính thứ 7 và chủ nhật). Chị thông cảm chờ nhận hàng giúp em nhé ạ.",
+"Dạ, em đã kiểm tra, đơn hàng của chị được bên vận chuyển lấy từ ngày {NGAY} và hiện đang trên đường vận chuyển ạ. Dự kiến đơn về đến kho {KHO} vào {MOC}, sau đó bưu tá sẽ liên hệ chị để giao hàng. Chị vui lòng để ý điện thoại giúp em nhé ạ!"]},
+{g:"Tình trạng đơn",t:"2. Đơn giao không liên hệ được khách",items:[
+"Dạ, em kiểm tra đơn hàng của chị thì bên vận chuyển báo đơn đã đi giao nhưng chưa liên hệ được với chị nên đang ghi nhận là không nhận hàng ạ. Chị cho em hỏi có phải đã có sự nhầm lẫn nào không ạ? Nếu chị vẫn muốn nhận đơn, chị nhắn em để em báo bên vận chuyển giao lại cho chị nhé ạ!"]},
+{g:"Đổi hàng",t:"3. Khách muốn hoàn vì không ưng (gửi từng tin)",items:[
+"Dạ chị {TENKHACH} ơi, đơn hàng đang được giao đến địa chỉ của chị rồi ạ. Nếu chị nhận về mặc chưa hợp, em hỗ trợ chị đổi sang mẫu khác nào cũng được ạ.",
+"Chị nhận hàng giúp em, nếu muốn đổi thì bưu tá sẽ giao đơn mới đến tận nơi, chị chỉ cần đưa lại hàng cũ cho bưu tá và nhận hàng mới thôi ạ.",
+"Chị xem mẫu mới trên livestream Facebook hoặc website GUMAC, chị có 15 ngày kể từ ngày nhận hàng để lựa sản phẩm mới ạ. Chọn được mẫu nào chị nhắn hình hoặc mã sản phẩm cho em tại đây nha. Em lên đơn đổi, bưu tá giao hàng mới và thu hàng cũ về luôn ạ.",
+"Đây là đơn đổi đầu tiên của chị nên em freeship cho chị ạ. Từ lần đổi thứ hai, chị hỗ trợ phí vận chuyển giúp em nhé."]},
+{g:"Đổi hàng",t:"4. Khách xin tách đơn",items:[
+"Dạ hiện GUMAC chưa hỗ trợ tách đơn ạ. Chị có thể nhận nguyên đơn, sản phẩm nào chưa ưng thì GUMAC hỗ trợ đổi sang mẫu khác nhé. Bưu tá sẽ thu mẫu cũ và giao mẫu mới tận nơi cho chị. Chị có 15 ngày kể từ ngày nhận hàng để chọn sản phẩm mới ạ."]},
+{g:"Hoàn đơn & phí ship",t:"5. Giao chưa thành công",items:[
+"Dạ chị yên tâm, trường hợp đơn giao chưa thành công thì GUMAC sẽ không thu phí vận chuyển của chị ạ."]},
+{g:"Hoàn đơn & phí ship",t:"6. Khách không nhận, hoàn đơn",items:[
+"Dạ nếu đơn này chị không nhận nữa thì em xin phép hoàn về ạ. Lần sau chị có nhu cầu, chị cứ đặt lại giúp em, hoặc ghé trực tiếp cửa hàng để các bạn nhân viên tư vấn cho chị chu đáo hơn nha. Em cảm ơn chị ạ!"]},
+{g:"Hoàn đơn & phí ship",t:"7. Không nhận hàng và phí ship",items:[
+"Dạ nếu chị không nhận hàng thì em xin phép không thu phí ship của chị ạ. Nếu chị đã đưa tiền ship cho bưu tá thì em sẽ báo bưu tá hoàn lại cho chị, còn đơn hàng này em hỗ trợ hoàn về ạ.",
+"Em rất mong chị thử trải nghiệm đổi hàng của GUMAC, rất tiện ạ. Lần sau nếu chị chưa hài lòng về sản phẩm thì chị cứ nhắn để em hỗ trợ đổi nhé."]}
+];
+
+var G=["Tất cả"];
+DATA.forEach(function(d){if(G.indexOf(d.g)<0)G.push(d.g)});
+var cur="Tất cả";
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function show(t){return esc(t).replace(/\{([^}]+)\}/g,'<span class="bg-amber-200 text-amber-900 px-1 rounded font-medium">$1</span>')}
+function plain(t){return t.replace(/\{([^}]+)\}/g,"$1")}
+
+function render(){
+  document.getElementById("fil").innerHTML=G.map(function(g){
+    var on=g===cur;
+    return '<button type="button" data-g="'+g+'" class="flex-none text-xs sm:text-sm px-3 py-1 rounded-full border transition-colors '+(on?'bg-accent text-white border-accent font-medium':'border-zinc-300 dark:border-zinc-700 hover:border-accent')+'">'+g+'</button>'
+  }).join("");
+
+  var h="";
+  DATA.forEach(function(d,i){
+    if(cur!=="Tất cả"&&d.g!==cur)return;
+    h+='<section class="break-inside-avoid mb-3.5 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 bg-zinc-50/70 dark:bg-zinc-900/50">';
+    h+='<div class="flex items-center justify-between gap-2 mb-2.5">';
+    h+='<h2 class="font-display font-semibold text-sm leading-snug">'+d.t+'</h2>';
+    h+='<span class="flex-none text-[11px] px-2 py-0.5 rounded-full bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">'+d.g+'</span>';
+    h+='</div>';
+    h+='<div class="space-y-2">';
+    d.items.forEach(function(x,j){
+      h+='<div class="bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-lg p-2.5 flex flex-col gap-2">';
+      h+='<p class="text-[13px] leading-snug text-zinc-800 dark:text-zinc-200">'+show(x)+'</p>';
+      h+='<div class="flex justify-end"><button type="button" class="cp text-xs font-medium border border-accent text-accent hover:bg-accent hover:text-white transition-colors rounded-md px-2.5 py-1 min-w-[68px]" data-i="'+i+'" data-j="'+j+'">Chép</button></div>';
+      h+='</div>';
+    });
+    h+='</div></section>';
+  });
+  document.getElementById("list").innerHTML=h;
+}
+
+function cp(t){
+  return new Promise(function(ok,no){
+    try{
+      var a=document.createElement("textarea");
+      a.value=t;a.style.cssText="position:fixed;opacity:0";
+      document.body.appendChild(a);a.select();
+      var r=document.execCommand("copy");
+      document.body.removeChild(a);
+      if(r)return ok();
+    }catch(e){}
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,no);else no();
+  });
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.g){cur=b.dataset.g;render();return}
+  if(b.classList.contains("cp")){
+    cp(plain(DATA[b.dataset.i].items[b.dataset.j])).then(function(){
+      b.textContent="Đã chép";
+      b.classList.add("bg-accent","text-white");
+      setTimeout(function(){b.textContent="Chép";b.classList.remove("bg-accent","text-white")},1500);
+    },function(){b.textContent="Lỗi chép"});
+  }
+});
+
+render();
+</script>
+</body>
+</html>
