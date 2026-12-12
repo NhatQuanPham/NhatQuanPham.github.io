@@ -58,35 +58,14 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 </head>
 
 <body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
-<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-900">
-  <nav class="max-w-[1800px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between" aria-label="Menu chính">
-    <a href="index.html#hero" class="font-display font-bold text-xl tracking-tight"><span class="text-zinc-900 dark:text-white">nhật</span><span class="text-accent">quân</span></a>
-    <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
-      <li><a href="index.html#services" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Việc mình làm</a></li>
-      <li><a href="index.html#about" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Giới thiệu</a></li>
-      <li><a href="mau-tin-nhan.html" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors on !text-zinc-900 dark:!text-white">Mẫu tin nhắn</a></li>
-      <li><a href="index.html#contact" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Liên hệ</a></li>
-    </ul>
-    <div class="flex items-center gap-3">
-      <button @click="dark=!dark" class="w-8 h-8 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors" :aria-label="dark?'Chế độ sáng':'Chế độ tối'">
-        <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        <svg x-show="dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10l1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg>
-      </button>
-      <button @click="mm=!mm" class="md:hidden w-8 h-8 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" :aria-expanded="mm" aria-label="Mở menu"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    </div>
-  </nav>
-  <div x-show="mm" x-cloak class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
-    <ul class="flex flex-col px-6 py-4 gap-3 text-sm font-medium" role="list">
-      <li><a href="index.html#services" @click="mm=false" class="block hover:text-accent">Việc mình làm</a></li>
-      <li><a href="index.html#about" @click="mm=false" class="block hover:text-accent">Giới thiệu</a></li>
-      <li><a href="mau-tin-nhan.html" class="block hover:text-accent">Mẫu tin nhắn</a></li>
-      <li><a href="index.html#contact" @click="mm=false" class="block hover:text-accent">Liên hệ</a></li>
-    </ul>
+<main class="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-6 pt-4 pb-8">
+  <div class="flex items-center justify-between gap-2 mb-3">
+    <div id="tabs" class="flex flex-wrap gap-2"></div>
+    <button @click="dark=!dark" class="flex-none w-8 h-8 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors" :aria-label="dark?'Chế độ sáng':'Chế độ tối'">
+      <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <svg x-show="dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10l1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg>
+    </button>
   </div>
-</header>
-
-<main class="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-6 pb-8" style="padding-top:4.5rem">
-  <div id="tabs" class="flex flex-wrap gap-2 mb-4"></div>
   <div id="list" class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-3"></div>
 </main>
 
