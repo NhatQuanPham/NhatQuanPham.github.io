@@ -8,8 +8,8 @@
 <meta property="og:title" content="Phạm Nhật Quân - Chăm sóc khách hàng">
 <meta property="og:description" content="Giải đáp nhanh, rõ ràng và lịch sự cho khách hàng.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="favicon.png?v=11">
-<link rel="apple-touch-icon" href="favicon.png?v=11">
+<link rel="icon" type="image/png" href="favicon.png?v=12">
+<link rel="apple-touch-icon" href="favicon.png?v=12">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#640312">
 <title>Mẫu tin nhắn - Phạm Nhật Quân</title>
@@ -63,7 +63,7 @@ body{transition:background-color .3s,color .3s}
 <header x-show="showNav" x-cloak class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-crimson/95 dark:bg-zinc-950/95 text-cream backdrop-blur-md border-b border-cream/15 dark:border-zinc-900">
   <nav class="max-w-[1800px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between" aria-label="Menu chính">
     <a href="index.html#hero" class="flex items-center hover:opacity-90 transition-opacity" title="Trang chủ">
-      <img src="logo.png?v=11" alt="Nhật Quân" class="h-9 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,233,213,0.45)]">
+      <img src="logo.png?v=12" alt="Nhật Quân" class="h-9 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,233,213,0.45)]">
     </a>
     <ul class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider" role="list">
       <li><a href="index.html#hero" class="nl text-cream/80 hover:text-cream transition-colors">Trang chủ</a></li>
@@ -86,7 +86,7 @@ body{transition:background-color .3s,color .3s}
     <div id="tabs" class="flex flex-wrap gap-2"></div>
     <div class="flex items-center gap-2.5 flex-none">
       <a x-show="!showNav" href="index.html#hero" class="flex items-center mr-1 hover:opacity-85 transition-opacity" title="Về trang chủ">
-        <img src="logo.png?v=11" alt="Nhật Quân" class="h-8 w-auto object-contain">
+        <img src="logo.png?v=12" alt="Nhật Quân" class="h-8 w-auto object-contain">
       </a>
       <button @click="showNav=!showNav" class="w-8 h-8 flex items-center justify-center rounded-full border border-line dark:border-zinc-800 bg-card dark:bg-zinc-900 hover:border-crimson transition-colors" :title="showNav?'Ẩn thanh menu':'Hiện thanh menu'" :aria-label="showNav?'Ẩn thanh menu':'Hiện thanh menu'">
         <svg x-show="!showNav" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -216,7 +216,7 @@ function plain(t){return t.replace(/\{([^}]+)\}/g,"$1")}
 function render(){
   document.getElementById("tabs").innerHTML = SHEETS.map(function(sh, idx){
     var on = idx === cur;
-    return '<button type="button" data-sheet="'+idx+'" class="flex-none text-sm sm:text-[15px] px-4 py-2 rounded-full border transition-colors '+(on?'bg-crimson text-cream border-crimson font-semibold shadow-sm':'border-line bg-card text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700 hover:border-crimson')+'">'+sh.name+'</button>';
+    return '<button type="button" data-sheet="'+idx+'" class="flex-none text-xs sm:text-sm px-4 py-1.5 rounded-full border transition-colors '+(on?'bg-crimson text-cream border-crimson font-semibold shadow-sm':'border-line bg-card text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700 hover:border-crimson')+'">'+sh.name+'</button>';
   }).join("");
 
   var blocks = SHEETS[cur].blocks;
@@ -227,7 +227,7 @@ function render(){
     items.forEach(function(x, iIdx){
       h += '<div class="bg-card dark:bg-zinc-950 border border-line/85 dark:border-zinc-800 rounded-lg p-2.5 flex flex-col gap-1.5">';
       h += '<p class="text-[15px] sm:text-base leading-relaxed text-zinc-800 dark:text-zinc-200 whitespace-pre-line">'+show(x)+'</p>';
-      h += '<div class="flex justify-end"><button type="button" class="cp text-xs font-semibold border border-crimson text-crimson dark:text-red-300 dark:border-red-400 hover:bg-crimson hover:text-cream transition-colors rounded-md px-3 py-1 min-w-[68px]" data-b="'+bIdx+'" data-i="'+iIdx+'">Chép</button></div>';
+      h += '<div class="flex justify-end"><button type="button" class="cp text-[11px] font-semibold border border-crimson text-crimson dark:text-red-300 dark:border-red-400 hover:bg-crimson hover:text-cream transition-colors rounded-md px-2.5 py-0.5 min-w-[60px]" data-b="'+bIdx+'" data-i="'+iIdx+'">Chép</button></div>';
       h += '</div>';
     });
     h += '</div></section>';
