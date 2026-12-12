@@ -86,11 +86,10 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 </header>
 
 <main class="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-6 pb-8" style="padding-top:4.5rem">
-  <div id="fil" class="flex flex-wrap gap-1.5 mb-4"></div>
-  <div id="list" class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5 gap-3"></div>
+  <div id="tabs" class="flex flex-wrap gap-2 mb-4"></div>
+  <div id="list" class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-3"></div>
 </main>
 
-<footer class="relative z-10 border-t border-zinc-100 dark:border-zinc-900"><div class="max-w-[1800px] mx-auto px-4 sm:px-6 py-4 text-xs text-zinc-400">© <span id="yr"></span> Phạm Nhật Quân. Giao diện: Folio của Laurent Begey, phân phối bởi <a href="https://themewagon.com/" target="_blank" rel="noopener" class="underline">ThemeWagon</a> (MIT).</div></footer>
 
 <script>
 function app() {
@@ -107,84 +106,112 @@ function app() {
   }
 }
 
-var DATA=[
-{g:"Vận chuyển",t:"1. Hỏi tình trạng đơn",items:[
-"Dạ em kiểm tra thì đơn mình nhà GU đã chuyển hàng đi từ hôm {HOMNAO} và đang trong quá trình trung chuyển đến bưu cục khu vực mình ạ, vì đơn gửi từ HCM đến {DENDAU} gần mình sẽ mất khoảng từ 4-6 ngày trong giờ hành chính (không tính T7 và CN) ạ, chị thông cảm chờ nhận hàng giúp em nhé."
-]},
-{g:"Vận chuyển",t:"2. Báo GHTK & hẹn giờ giao",items:[
-"Dạ bên em đã hỗ trợ báo lại GHTK rồi ạ. Tuy nhiên bưu tá sẽ tự sắp xếp tuyến giao phù hợp khu vực. Chị để ý điện thoại giúp em, nếu thời gian giao chưa tiện mình có thể hẹn trực tiếp với bưu tá nha!",
-"Dạ chị thông cảm giúp em do vận chuyển đi theo tuyến nên em không hẹn được thời gian chính xác được, em báo vận chuyển cố gắng hỗ trợ giao lại, chị đợi nhận giúp em ạ"
-]},
-{g:"Vận chuyển",t:"3. Cảnh báo cuộc gọi lừa đảo",items:[
-"Dạ GUMAC xin lỗi chị nhiều vì trường hợp này, đơn hàng của mình em kiểm tra mới được chuyển đi vào {NGÀYNÀO} đang trên đường tới bưu cục {KHONÀO} gần mình nên sẽ chưa có bưu tá liên hệ giao hàng cho mình đâu ạ.",
-"Dạ nếu mình nhận cuộc gọi báo giao hàng và đọc đúng thông tin đơn hàng chị cẩn trọng giúp em nhé, đây có thể là cuộc gọi lừa đảo rồi ạ.",
-"Chị nhận hàng thanh toán trực tiếp với shipper giúp em nhé chị, đừng chuyển khoản trước cho shipper ạ"
-]},
-{g:"Đổi hàng",t:"4. Thuyết phục nhận & đổi hàng",items:[
-"Dạ chị {TENKHACH} ơi, đơn hàng mình xác nhận em giao đến tận nơi cho chị rồi, nếu chị mặc không vừa hoặc không hợp em có thể hỗ trợ chị đổi hàng, đổi sang mẫu nào cũng được ạ",
-"Chị đừng hoàn đơn về tội nghiệp em tốn phí gửi hàng đi và tốn phí hoàn hàng về ạ",
-"Chị đồng ý nhận hàng và đổi bên em sẽ có bưu tá khác, giao đơn hàng mới đến địa chỉ của mình trước chị chỉ cần đưa lại hàng cũ cho bưu tá và nhận hàng mới ạ.",
-"Dạ chị xem mẫu mới trên livestream Facebook hoặc website GUMAC, chọn được mẫu nào chị nhắn hình hoặc mã sản phẩm cho em tại đây nha. Em lên đơn đổi, bưu tá sẽ giao hàng mới và thu hàng cũ về luôn ạ.",
-"Đây là đơn đổi đầu tiên nên em freeship cho chị ạ.",
-"Chị đồng ý nhận hàng và đổi thì lần này em miễn phí ship đổi hàng cho chị ạ."
-]},
-{g:"Đổi hàng",t:"5. Nhắc nhận hàng & hạn đổi 15 ngày",items:[
-"Dạ kiện hàng đang ở gần nhà mình rồi ạ, chị nhận giúp em nha. Nếu cần đổi size hay mẫu bên em đều hỗ trợ thu đổi tận nhà, không mất thời gian của chị đâu ạ!",
-"Dạ hạn đổi hàng bên em trong vòng 15 ngày lận ạ. Mình có thể tham khảo thêm trong 15 ngày kể từ ngày nhận hàng nha chị. Nếu muốn đổi size hay mẫu mới đều có bạn qua tận nhà thu đổi trực tiếp, không mất thời gian của chị đâu ạ!",
-"Dạ chị có thể nhận đơn này GUMAC hỗ trợ chị đổi qua mẫu khác được không ạ, có 15 ngày kể từ ngày mình nhận đơn để lựa mẫu lận đó chị, chị thấy thích mẫu nào chỉ cần nhắn tin báo cho em tại đây em hỗ trợ gửi đơn ra, bưu tá tới giao hàng mới và thu đơn cũ về tận nơi cho chị ạ",
-"Dạ đơn cũng đã giao đến khu vực mình rồi mà giờ hoàn về thì cũng tội cho nhà GU ấy ạ, chị có thể nhận hàng rồi bên em hỗ trợ đổi sang mẫu khác giúp mình được không ạ.",
-"Dạ tại vì đơn đã gửi đi rồi, chị nhận được để đổi hàng thì nhận giúp em, em cảm ơn chị nhiều ạ",
-"Nhận xong chị muốn ghé cửa hàng để đổi sang mẫu khác em vẫn hỗ trợ chị được ạ"
-]},
-{g:"Đổi hàng",t:"6. Khách xin tách đơn",items:[
-"Dạ hiện GUMAC chưa hỗ trợ tách đơn được ạ, chị có thể nhận nguyên đơn sản phẩm chưa thích GUMAC sẽ hỗ trợ chị đổi qua mẫu khác, đổi hàng sẽ có bưu tá thu mẫu cũ và giao mẫu mới cho chị tận nơi, và có 15 ngày để chị lựa sản phẩm mới lận ạ"
-]},
-{g:"Hoàn đơn & phí ship",t:"7. Không thu phí ship khi không nhận",items:[
-"Dạ, trường hợp đơn hàng giao chưa thành công, GUMAC sẽ không thu phí vận chuyển của chị ạ.",
-"Còn nếu chị không nhận em sẽ hoàn về ạ, và tiền ship em sẽ không lấy của chị đâu ạ",
-"Tiền đó shop em không nhận nếu khách không nhận hàng, nên sau chị có thể không cần trả ship cho bưu tá đâu ạ"
-]},
-{g:"Hoàn đơn & phí ship",t:"8. Hoàn đơn & hoàn lại tiền ship",items:[
-"Dạ nếu mình không nhận hàng em xin phép không thu tiền ship của mình ạ, nếu chị đã đưa cho bưu tá rồi em báo bưu tá hoàn lại cho chị, còn đơn hàng này chị không nhận em hỗ trợ hoàn về ạ.",
-"Nhưng em rất mong chị thử trải nghiệm đổi hàng GUMAC rất tiện ạ. Lần sau nếu chị chưa hài lòng về sản phẩm chị cho em hỗ trợ chị đổi hàng nhé."
-]},
-{g:"Hoàn đơn & phí ship",t:"9. Xác nhận hoàn đơn",items:[
-"Dạ đơn này mình không nhận nữa thì em xin phép hoàn về ạ. Nếu lần sau chị có ủng hộ lại nhà GU thì chị tham khảo và đặt hàng lại giúp em, hoặc chị có thể ghé trực tiếp cửa hàng để các bạn nhân viên có cơ hội tư vấn và phục vụ mình chu đáo hơn nha chị!"
-]}
+var SHEETS = [
+  {
+    name: "Sheet 1",
+    blocks: [
+      [
+        "Dạ em kiểm tra thì đơn mình nhà GU đã chuyển hàng đi từ hôm {HOMNAO} và đang trong quá trình trung chuyển đến bưu cục khu vực mình ạ, vì đơn gửi từ HCM đến {DENDAU} gần mình sẽ mất khoảng từ 4-6 ngày trong giờ hành chính (không tính T7 và CN) ạ, chị thông cảm chờ nhận hàng giúp em nhé."
+      ],
+      [
+        "Dạ chị {TENKHACH} ơi, đơn hàng mình xác nhận em giao đến tận nơi cho chị rồi, nếu chị mặc không hợp em có thể hỗ trợ chị đổi hàng, đổi sang mẫu nào cũng được ạ",
+        "Chị đừng hoàn đơn về tội nghiệp em tốn phí gửi hàng đi và tốn phí hoàn hàng về ạ",
+        "Chị đồng ý nhận hàng và đổi bên em sẽ có bưu tá khác, giao đơn hàng mới đến địa chỉ của mình trước chị chỉ cần đưa lại hàng cũ cho bưu tá và nhận hàng mới ạ.",
+        "Dạ chị xem mẫu mới trên livestream Facebook hoặc website GUMAC, chọn được mẫu nào chị nhắn hình hoặc mã sản phẩm cho em tại đây nha. Em lên đơn đổi, bưu tá sẽ giao hàng mới và thu hàng cũ về luôn ạ.",
+        "Đây là đơn đổi đầu tiên nên em freeship cho chị ạ."
+      ],
+      [
+        "Dạ, trường hợp đơn hàng giao chưa thành công, GUMAC sẽ không thu phí vận chuyển của chị ạ."
+      ],
+      [
+        "Dạ hiện GUMAC chưa hỗ trợ tách đơn được ạ, chị có thể nhận nguyên đơn sản phẩm chưa thích GUMAC sẽ hỗ trợ chị đổi qua mẫu khác, đổi hàng sẽ có bưu tá thu mẫu cũ và giao mẫu mới cho chị tận nơi, và có 15 ngày để chị lựa sản phẩm mới lận ạ"
+      ],
+      [
+        "Dạ đơn này mình không nhận nữa thì em xin phép hoàn về ạ. Nếu lần sau chị có ủng hộ lại nhà GU thì chị tham khảo và đặt hàng lại giúp em, hoặc chị có thể ghé trực tiếp cửa hàng để các bạn nhân viên có cơ hội tư vấn và phục vụ mình chu đáo hơn nha chị!"
+      ],
+      [
+        "Dạ nếu mình không nhận hàng em xin phép không thu tiền ship của mình ạ, nếu chị đã đưa cho bưu tá rồi em báo bưu tá hoàn lại cho chị, còn đơn hàng này chị không nhận em hỗ trợ hoàn về ạ.",
+        "Nhưng em rất mong chị thử trải nghiệm đổi hàng GUMAC rất tiện ạ. Lần sau nếu chị chưa hài lòng về sản phẩm chị cho em hỗ trợ chị đổi hàng nhé."
+      ]
+    ]
+  },
+  {
+    name: "Sheet 2",
+    blocks: [
+      ["Dạ kiện hàng đang ở gần nhà mình rồi ạ, chị nhận giúp em nha. Nếu cần đổi size hay mẫu bên em đều hỗ trợ thu đổi tận nhà, không mất thời gian của chị đâu ạ!"],
+      ["Dạ hạn đổi hàng bên em trong vòng 15 ngày lận ạ. Mình có thể tham khảo thêm trong 15 ngày kể từ ngày nhận hàng nha chị. Nếu muốn đổi size hay mẫu mới đều có bạn qua tận nhà thu đổi trực tiếp, không mất thời gian của chị đâu ạ!"],
+      ["Dạ bên em đã hỗ trợ báo lại GHTK rồi ạ. Tuy nhiên bưu tá sẽ tự sắp xếp tuyến giao phù hợp khu vực. Chị để ý điện thoại giúp em, nếu thời gian giao chưa tiện mình có thể hẹn trực tiếp với bưu tá nha!"],
+      ["Dạ chị thông cảm giúp em do vận chuyển đi theo tuyến nên em không hẹn được thời gian chính xác được , em báo vận chuyển cố gắng hỗ trợ giao lại , chị đợi nhận giúp em ạ"],
+      ["Dạ đơn này mình không nhận nữa thì em xin phép hoàn về ạ. Nếu lần sau chị có ủng hộ lại nhà GU thì chị tham khảo và đặt hàng lại giúp em, hoặc chị có thể ghé trực tiếp cửa hàng để các bạn nhân viên có cơ hội tư vấn và phục vụ mình chu đáo hơn nha chị!"],
+      ["Dạ đơn cũng đã giao đến khu vực mình rồi mà giờ hoàn về thì cũng tội cho nhà GU ấy ạ, chị có thể nhận hàng rồi bên em hỗ trợ đổi sang mẫu khác giúp mình được không ạ."],
+      ["Dạ tại vì đơn đã gửi đi rồi, chị nhận được để đổi hàng thì nhận giúp em, em cảm ơn chị nhiều ạ"],
+      ["Nhận xong chị muốn ghé cửa hàng để đổi sang mẫu khác em vẫn hỗ trợ chị được ạ"],
+      ["Còn nếu chị không nhận em sẽ hoàn về ạ, và tiền ship em sẽ không lấy của chị đâu ạ"],
+      ["Tiền đó shop em không nhận nếu khách không nhận hàng, nên sau chị có thể không cần trả ship cho bưu tá đâu ạ"]
+    ]
+  },
+  {
+    name: "Sheet 3",
+    blocks: [
+      [
+        "Dạ GUMAC xin lỗi chị nhiều vì trường hợp này, đơn hàng của mình em kiểm tra mới được chuyển đi vào {NGÀYNÀO} đang trên đường tới bưu cục {KHONÀO} gần mình nên sẽ chưa có bưu tá liên hệ giao hàng cho mình đâu ạ.",
+        "Dạ nếu mình nhận cuộc gọi báo giao hàng và đọc đúng thông tin đơn hàng chị cẩn trọng giúp em nhé, đây có thể là cuộc gọi lừa đảo rồi ạ.",
+        "Chị nhận hàng thanh toán trực tiếp với shipper giúp em nhé chị, đừng chuyển khoản trước cho shipper ạ"
+      ],
+      [
+        "Dạ chị {XXXXX} ơi, đơn hàng mình xác nhận em giao đến tận nơi cho chị rồi, nếu chị mặc không vừa hoặc không hợp em có thể hỗ trợ chị đổi hàng, đổi sang mẫu nào cũng được ạ",
+        "Chị đừng hoàn đơn về tội nghiệp em tốn phí gửi hàng đi và tốn phí hoàn hàng về ạ",
+        "Chị đồng ý nhận hàng và đổi bên em sẽ có bưu tá khác, giao đơn hàng mới đến địa chỉ của mình trước chị chỉ cần đưa lại hàng cũ cho bưu tá và nhận hàng mới ạ.",
+        "Chị đồng ý nhận hàng và đổi thì lần này em miễn phí ship đổi hàng cho chị ạ."
+      ],
+      [
+        "Dạ, trường hợp đơn hàng giao chưa thành công, GUMAC sẽ không thu phí vận chuyển của chị ạ."
+      ],
+      [
+        "Dạ em kiểm tra thì đơn mình nhà GU đã chuyển hàng đi từ hôm {HOMNAO} và đang trong quá trình trung chuyển đến bưu cục khu vực mình ạ, vì đơn gửi từ HCM đến {DENDAU} gần mình sẽ mất khoảng từ 4-6 ngày trong giờ hành chính (không tính T7 và CN) ạ, chị thông cảm chờ nhận hàng giúp em nhé."
+      ],
+      [
+        "Dạ hiện GUMAC chưa hỗ trợ tách đơn được ạ, chị có thể nhận nguyên đơn sản phẩm chưa thích GUMAC sẽ hỗ trợ chị đổi qua mẫu khác, đổi hàng sẽ có bưu tá thu mẫu cũ và giao mẫu mới cho chị tận nơi, và có 15 ngày để chị lựa sản phẩm mới lận ạ",
+        "Dạ đơn này mình không nhận nữa thì em xin phép hoàn về ạ. Nếu lần sau chị có ủng hộ lại nhà GU thì chị tham khảo và đặt hàng lại giúp em, hoặc chị có thể ghé trực tiếp cửa hàng để các bạn nhân viên có cơ hội tư vấn và phục vụ mình chu đáo hơn nha chị!"
+      ],
+      [
+        "Dạ chị có thể nhận đơn này GUMAC hỗ trợ chị đổi qua mẫu khác được không ạ, có 15 ngày kể từ ngày mình nhận đơn để lựa mẫu lận đó chị, chị thấy thích mẫu nào chỉ cần nhắn tin báo cho em tại đây em hỗ trợ gửi đơn ra, bưu tá tới giao hàng mới và thu đơn cũ về tận nơi cho chị ạ"
+      ],
+      [
+        "Dạ hiện GUMAC chưa hỗ trợ tách đơn được ạ, chị có thể nhận nguyên đơn sản phẩm chưa thích GUMAC sẽ hỗ trợ chị đổi qua mẫu khác, đổi hàng sẽ có bưu tá thu mẫu cũ và giao mẫu mới cho chị tận nơi, và có 15 ngày để chị lựa sản phẩm mới lận ạ",
+        "Dạ đơn này mình không nhận nữa thì em xin phép hoàn về ạ. Nếu lần sau chị có ủng hộ lại nhà GU thì chị tham khảo và đặt hàng lại giúp em, hoặc chị có thể ghé trực tiếp cửa hàng để các bạn nhân viên có cơ hội tư vấn và phục vụ mình chu đáo hơn nha chị!"
+      ]
+    ]
+  }
 ];
 
-var G=["Tất cả"];
-DATA.forEach(function(d){if(G.indexOf(d.g)<0)G.push(d.g)});
-var cur="Tất cả";
+var cur = Number(localStorage.getItem("activeSheet") || 0);
+if (cur < 0 || cur >= SHEETS.length) cur = 0;
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function show(t){return esc(t).replace(/\{([^}]+)\}/g,'<span class="bg-amber-200 text-amber-900 px-1 rounded font-medium">$1</span>')}
 function plain(t){return t.replace(/\{([^}]+)\}/g,"$1")}
 
 function render(){
-  document.getElementById("fil").innerHTML=G.map(function(g){
-    var on=g===cur;
-    return '<button type="button" data-g="'+g+'" class="flex-none text-xs sm:text-sm px-3 py-1 rounded-full border transition-colors '+(on?'bg-accent text-white border-accent font-medium':'border-zinc-300 dark:border-zinc-700 hover:border-accent')+'">'+g+'</button>'
+  document.getElementById("tabs").innerHTML = SHEETS.map(function(sh, idx){
+    var on = idx === cur;
+    return '<button type="button" data-sheet="'+idx+'" class="flex-none text-xs sm:text-sm px-4 py-1.5 rounded-full border transition-colors '+(on?'bg-accent text-white border-accent font-semibold shadow-sm':'border-zinc-300 dark:border-zinc-700 hover:border-accent')+'">'+sh.name+'</button>';
   }).join("");
 
-  var h="";
-  DATA.forEach(function(d,i){
-    if(cur!=="Tất cả"&&d.g!==cur)return;
-    h+='<section class="break-inside-avoid mb-3 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2.5 bg-zinc-50/70 dark:bg-zinc-900/50">';
-    h+='<div class="flex items-center justify-between gap-2 mb-2">';
-    h+='<h2 class="font-display font-semibold text-[13px] leading-snug">'+d.t+'</h2>';
-    h+='<span class="flex-none text-[10px] px-2 py-0.5 rounded-full bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">'+d.g+'</span>';
-    h+='</div>';
-    h+='<div class="space-y-1.5">';
-    d.items.forEach(function(x,j){
-      h+='<div class="bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-lg p-2 flex flex-col gap-1.5">';
-      h+='<p class="text-[12.5px] leading-snug text-zinc-800 dark:text-zinc-200">'+show(x)+'</p>';
-      h+='<div class="flex justify-end"><button type="button" class="cp text-[11px] font-medium border border-accent text-accent hover:bg-accent hover:text-white transition-colors rounded-md px-2.5 py-0.5 min-w-[60px]" data-i="'+i+'" data-j="'+j+'">Chép</button></div>';
-      h+='</div>';
+  var blocks = SHEETS[cur].blocks;
+  var h = "";
+  blocks.forEach(function(items, bIdx){
+    h += '<section class="break-inside-avoid mb-3 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2.5 bg-zinc-50/70 dark:bg-zinc-900/50">';
+    h += '<div class="space-y-1.5">';
+    items.forEach(function(x, iIdx){
+      h += '<div class="bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-lg p-2.5 flex flex-col gap-1.5">';
+      h += '<p class="text-[13px] leading-snug text-zinc-800 dark:text-zinc-200">'+show(x)+'</p>';
+      h += '<div class="flex justify-end"><button type="button" class="cp text-[11px] font-medium border border-accent text-accent hover:bg-accent hover:text-white transition-colors rounded-md px-2.5 py-0.5 min-w-[60px]" data-b="'+bIdx+'" data-i="'+iIdx+'">Chép</button></div>';
+      h += '</div>';
     });
-    h+='</div></section>';
+    h += '</div></section>';
   });
-  document.getElementById("list").innerHTML=h;
+  document.getElementById("list").innerHTML = h;
 }
 
 function cp(t){
@@ -203,9 +230,15 @@ function cp(t){
 
 document.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
-  if(b.dataset.g){cur=b.dataset.g;render();return}
+  if(b.dataset.sheet !== undefined){
+    cur = Number(b.dataset.sheet);
+    localStorage.setItem("activeSheet", cur);
+    render();
+    return;
+  }
   if(b.classList.contains("cp")){
-    cp(plain(DATA[b.dataset.i].items[b.dataset.j])).then(function(){
+    var text = SHEETS[cur].blocks[b.dataset.b][b.dataset.i];
+    cp(plain(text)).then(function(){
       b.textContent="Đã chép";
       b.classList.add("bg-accent","text-white");
       setTimeout(function(){b.textContent="Chép";b.classList.remove("bg-accent","text-white")},1500);
